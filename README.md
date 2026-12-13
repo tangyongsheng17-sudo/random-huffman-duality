@@ -13,6 +13,7 @@ Build with `pdflatex main.tex` twice.
 
 **Constructive upper bound (unchanged):** `1.519609879019654` comparisons per key, from [Long's construction](https://hexagonmath.org/pdf/2612.00774v1).
 
+- **Paper draft:** [PDF](heap-bounds/paper.pdf) · [Standalone LaTeX source](heap-bounds/paper.tex)
 - [Candidate average-case bounds and verification code](heap-bounds/)
 - [Seven-key closure: restricted optimality and exact checks](heap-bounds/seven-key-closure/)
 
