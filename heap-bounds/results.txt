@@ -1,0 +1,12 @@
+internal marks: 4000 13 eta 3/20000 visited [2, 4, 8, 16, 32, 64, 126, 226, 384, 400, 124, 8, 0] stopped [0, 0, 0, 0, 0, 1, 13, 34, 184, 338, 120, 8, 0] unresolved 0 []
+charged cherry: 0 2 0 root numerator upper 1384820151912218617 denominator 309485009821345068724781056
+charged cherry: 0 0 2 root numerator upper 6 denominator 309485009821345068724781056
+charged cherry: 0 2 2 root numerator upper 7 denominator 309485009821345068724781056
+charged cherry: 1 2 0 root numerator upper 21182485701718465943344809 denominator 309485009821345068724781056
+charged cherry: 1 0 1 root numerator upper 5 denominator 309485009821345068724781056
+charged cherry: 1 2 1 root numerator upper 620235 denominator 309485009821345068724781056
+leaf kernels: PASS 19/25 3/5 1000 5000
+signed: 12000 14 m 3434187/100000000 lambda 17/20 M(f) 1396678747/18168000000 observed 281477451138480278065188922 <= 281568195209441178600791655
+inverse CDF: 400 7/50 mean >= 2740923/100000000 cost <= 16993/50000000
+k, u, base and S coefficient x10^12 rounded DOWN: 2725923/100000000 417678907/10000000 1370216060462 12162970122
+COMPLETE: all
