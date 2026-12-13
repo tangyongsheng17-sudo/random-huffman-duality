@@ -9,6 +9,10 @@ Build with `pdflatex main.tex` twice.
 
 ## Separate notes on heap construction
 
+**Latest candidate average-case lower-bound coefficient: `1.37021606` comparisons per key** (`1.370216060462` is the verified arithmetic endpoint). The previous candidate coefficient was `1.3700870553`. The finite checks were rerun; the mathematical argument remains a research draft.
+
+**Constructive upper bound (unchanged):** `1.519609879019654` comparisons per key, from [Long's construction](https://hexagonmath.org/pdf/2612.00774v1).
+
 - [Candidate average-case bounds and verification code](heap-bounds/)
 - [Seven-key closure: restricted optimality and exact checks](heap-bounds/seven-key-closure/)
 
