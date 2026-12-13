@@ -1,0 +1,17 @@
+Exact terminal colors ['000', '001', '011', '100', '101', '110', '111']
+orders [1920, 1920, 480, 0, 0, 480, 240] cost 35760
+p,a,b 0 0 0 MR 149/21 best 149/21 improvement 0
+p,a,b 0 0 1 MR 142/21 best 142/21 improvement 0
+p,a,b 0 1 0 MR 20/3 best 20/3 improvement 0
+p,a,b 0 1 1 MR 19/3 best 19/3 improvement 0
+p,a,b 1 0 0 MR 146/21 best 146/21 improvement 0
+p,a,b 1 0 1 MR 139/21 best 139/21 improvement 0
+p,a,b 1 1 0 MR 137/21 best 137/21 improvement 0
+p,a,b 1 1 1 MR 130/21 best 130/21 improvement 0
+PASS: seed states modulo relabelling 415
+insertion worlds 640 exact output classes 702
+color order 000 001 011 100 101 110 111
+z 0 vertices 8 thresholds on eligible branches {'tie': 4, 'MR': 4}
+z 1 vertices 64 thresholds on eligible branches {'delay': 16, 'tie': 32, 'MR': 16}
+insertion states shared across objectives 7859
+PASS: all 504 endpoint-color checks, no positive gain

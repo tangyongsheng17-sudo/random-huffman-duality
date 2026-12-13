@@ -5,4 +5,11 @@ Research preprint draft on the gap between optimal integer prefix-code lengths a
 - [Read the paper](paper.pdf)
 - [LaTeX source](main.tex)
 
-Build with `pdflatex main.tex` twice. This repository contains the Huffman manuscript; the separate heap-construction bounds are being verified independently.
+Build with `pdflatex main.tex` twice.
+
+## Separate notes on heap construction
+
+- [Candidate average-case bounds and verification code](heap-bounds/)
+- [Seven-key closure: restricted optimality and exact checks](heap-bounds/seven-key-closure/)
+
+The heap notes concern a different problem and do not change the Huffman manuscript. The seven-key result does not claim a new unrestricted upper bound.
