@@ -1,0 +1,1478 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Random Kraft Duality Gaps in Prefix Coding},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Random Kraft Duality Gaps in Prefix Coding}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A Poisson carry process for the Kraft relaxation}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\subsection{Abstract}\label{abstract}
+
+For a growing alphabet with independent positive weights, we compare
+exact integer prefix coding to the separable Lagrangian relaxation of
+Kraft's inequality. With density \(f(x)\sim c x^{\alpha-1}\) near zero
+and regularity specified below, the \textbf{unnormalized absolute dual
+gap} has three regimes: order \(1/n\) in probability for \(\alpha<1\),
+asymptotic to \(\gamma_D\log_D(n)/(n f(0+))\) in probability for
+\(\alpha=1\), and order \(n^{-1/\alpha}\) in probability for
+\(\alpha>1\). The constant is the zero-boundary cost per digit of a
+stochastic integer representation problem. A stationary slope process
+yields the rigorous binary enclosure \(0.17648966<\gamma_2<0.177549\).
+The transfer to a random empirical multiplier requires neither
+independent digits at that multiplier nor a limiting stationary
+distribution for the entire carry chain.
+
+A coin exchange argument gives logarithmic Hamming distance from the
+threshold code for all three regimes. For Gamma weights we obtain a
+phase-centered Gaussian limit for the entire depth-frequency profile in
+\(\ell^1(\mathbb Z)\), not a central limit theorem for the dual gap. We
+also separate the local Kraft probability of independent threshold
+lengths from the entropy of the actual optimum. The former admits a
+quantile-scale correction under regular variation; extending it to a
+sharp second-order entropy law for optimal codes remains open in this
+analysis.
+
+\subsection{Introduction}\label{introduction}
+
+For positive symbol weights \(x_1,\ldots,x_n\), let \(C_n^*\) be the
+minimized sum of weight times code length, and let \(g_n^*\) be the best
+lower bound obtained by assigning one price to Kraft capacity. This is a
+different comparison from redundancy: classical coding redundancy
+compares a normalized optimal expected length to the Shannon entropy of
+the source. The present gap is \(C_n^*-g_n^*\); the structural entropy
+discussed below is yet another object, the entropy of the random vector
+of optimal codeword lengths.
+
+The classical basis is Huffman's minimum-redundancy construction. For
+constrained lengths, Larmore and Hirschberg's Package-Merge, Baer's
+\(D\)-ary extensions and the WARM-UP Lagrangian construction are
+established baselines. The threshold itself is not claimed as a novelty.
+The potential contribution is a quantitative link from the
+\emph{data-selected} threshold to a randomly forced signed-digit model,
+with a rigorous cost limit and explicit bounds for the limit. Ordinary
+Huffman already solves the unconstrained problem; small gaps do not by
+themselves justify replacing it.
+
+\subsection{1. Problem, conventions and
+status}\label{problem-conventions-and-status}
+
+Let \(D\ge2\) be a fixed integer, \(d=D-1\), \(L=\log_D n\),
+\(h=\lfloor L\rfloor\), \(T=D^h\), \(s_n=n/T\). Unless explicitly stated
+otherwise, \(n>1\) and \(n\equiv1\pmod d\). The data are independent
+copies of \(X>0\). Define \[
+C_n^*=\min_{\ell_i\in\mathbb Z,\ \ell_i\ge1,\ \sum_iD^{-\ell_i}\le1}
+          \sum_{i=1}^n X_i\ell_i,
+\qquad
+g_n(\lambda)=\sum_{i=1}^n\min_{\ell\in\mathbb Z,\ \ell\ge1}
+(X_i\ell+\lambda D^{-\ell})-\lambda,
+\] \[
+G_n=C_n^*-\max_{\lambda\ge0}g_n(\lambda).
+\] Here \(\ell^*\) denotes \textbf{any} optimal vector; \(\hat\ell\)
+denotes the first feasible threshold vector specified below. Write
+\(H_n=\#\{i:\ell_i^*\ne\hat\ell_i\}\) for Hamming distance. Entropy will
+be denoted by \(\mathcal H\), not \(H_n\). When \(p_i=X_i/\sum_jX_j\)
+are used instead, all absolute costs and gaps are divided by
+\(\sum_jX_j\), and all lengths are unchanged. An approximation error
+\(\sum_i X_i\hat\ell_i-C_n^*\), an absolute dual gap \(G_n\), and a
+relative error are three different quantities.
+
+\textbf{Density class \(\mathcal D_\alpha\).} The density is continuous
+and strictly positive on \((0,b)\), zero outside its closure, where
+\(0<b\le\infty\), and \(f(x)\sim c x^{\alpha-1}\) as \(x\downarrow0\)
+for \(c,\alpha>0\). If \(b<\infty\), \(f\) is bounded on
+\([\epsilon,b)\) for each \(\epsilon>0\). Otherwise assume
+\(f(x)\le C e^{-c'x}\) for all sufficiently large \(x\), with \(c'>0\).
+These sufficient conditions cover \(\mathrm{Gamma}(\alpha,1)\) and
+\(\mathrm{Unif}(0,1)\). Constants may depend on the fixed law and \(D\).
+
+\textbf{Theorem 1 (absolute gap and sparsity).} In
+\(\mathcal D_\alpha\), \[
+G_n=
+\begin{cases}
+\Theta_P(n^{-1}), &0<\alpha<1,\\
+(\gamma_D+o_P(1)) L/(n f(0+)), &\alpha=1,\\
+\Theta_P(n^{-1/\alpha}),&\alpha>1,
+\end{cases}
+\qquad H_n=\Theta_P(L).
+\] For \(D=2\), \(\Pr(H_n/L\ge1/(3\alpha)-\epsilon)\to1\) for each
+\(\epsilon>0\). The symbol \(\Theta_P(a_n)\) means both \(Z_n/a_n\) and
+\(a_n/Z_n\) are tight asymptotically, not that a fixed compact interval
+captures probability tending to one. The Hamming bounds hold
+simultaneously for all optimal length vectors outside a null set. No
+numerical value of the limiting Hamming ratio is claimed.
+
+\textbf{What is standard.} The coding formulation uses Kraft's
+inequality and the optimal prefix construction of
+\href{https://doi.org/10.1109/JRPROC.1952.273898}{Huffman (1952)}. The
+package-merge/coin formulation has classical precedents in
+\href{https://doi.org/10.1145/79147.79150}{Larmore and Hirschberg
+(1990)} and the \href{https://mbbaer.com/Q20.pdf}{nonbinary work of
+Baer}. Lagrangian prefix-code algorithms predate this study; see
+\href{https://doi.org/10.1137/S009753979731981X}{WARM-UP}. The claims to
+scrutinize here concern random weights, stochastic scales, and the
+quantitative transfer, not the invention of these formulations. The
+numbers below and all reductions are stated for the specified model
+only.
+
+\subsubsection{1.1 Deterministic threshold
+identities}\label{deterministic-threshold-identities}
+
+Write \(t=d\lambda/T\), \(u_j=tD^{-j}\), \[
+K_t(x)=\lfloor\log_D(t/x)\rfloor,\quad Y_t(x)=D^{-K_t(x)},\quad
+S(t)=\sum_{i=1}^n Y_t(X_i),\qquad \tau=\inf\{t:S(t)\le T\}.
+\] Temporarily allowing all integer lengths gives the minimizing length
+\(h+K_t(x)\), because shortening from \(h+j\) to \(h+j-1\) has
+Lagrangian cost \(u_j-x\). The convention \(K_t(x)=j\) for
+\(u_{j+1}<x\le u_j\) chooses the longer length at equality. At \(\tau\)
+every selected length is positive: otherwise a single summand is at
+least \(T\) with other positive summands. Almost surely the crossing is
+caused by exactly one label \(i_*\) at a level \(k\), so
+\(X_{i_*}=\tau D^{-k}\).
+
+Set \(\hat\ell_i=h+K_\tau(X_i)\) and \(\lambda_*=\tau T/d\). When the
+preceding critical length is positive too, the slopes of the concave
+\(g_n\) straddle zero at \(\lambda_*\), so it is a maximizer. This event
+has probability tending to one by Section 3. All asymptotic identities
+involving this choice are restricted to it. For finite data where the
+lower clipping binds, use the first feasible \textbf{clipped} threshold,
+treating tied changes one at a time. For the asymptotic sample define \[
+R=\frac{T-S(\tau)}d\in[0,D^{-k}).
+\] The expansion of \(R\) in base \(D\) terminates: multiplying its
+numerator by a sufficiently high power of \(D\) produces an integer
+congruent to \(1-n\) modulo \(d\). A shortening at \(h+j\) uses
+\(D^{-j}\) of \(R\), and a lengthening returns the same amount.
+
+For any feasible vector \(\ell\), put
+\(r_i(l)=X_il+\lambda_*D^{-l}-\min_{a\ge1}(X_ia+\lambda_*D^{-a})\), with
+integer \(a\). Then \[
+C(\ell)-g_n(\lambda_*)=\sum_i r_i(\ell_i)+\lambda_*\Big(1-\sum_iD^{-\ell_i}\Big).
+\] Unused residual costs \(\tau\) per unit of \(R\). No slack term can
+be discarded unless equality has been checked. In particular
+\(0\le C(\hat\ell)-C_n^*\le C(\hat\ell)-g_n(\lambda_*)=\tau R\le X_{i_*}\).
+More generally a first feasible clipped change has slack charge no
+larger than its weight; the initially feasible case needs no change.
+
+Every true optimum has Kraft equality: if \(m\) is its largest length,
+the nonnegative integer \(D^m-\sum_iD^{m-\ell_i}\) is divisible by
+\(d\), so positive slack permits shortening a longest codeword. If
+\(m=1\) admissibility already forces \(n=D\). This also explains why an
+unrestricted nonadmissible \(n\) must not be silently included.
+
+\subsection{2. The independent carry problem and an analytic
+enclosure}\label{the-independent-carry-problem-and-an-analytic-enclosure}
+
+For each layer \(i\ge0\), take an independent uniform digit
+\(b_i\in\{0,\dots,D-1\}\) and two independent rate-one Poisson streams
+with arrival times \(T_i^\pm(k)\), all independent over layers. Define
+\[
+C_i(0)=0,\qquad C_i(\pm r)=\sum_{k=1}^r T_i^\pm(k)\quad(r\ge1),
+\] \[
+F_{p,q}=\min\left\{\sum_{i=p}^{q-1} C_i(z_i):
+ z_i\in\mathbb Z,\ \sum_{i=p}^{q-1}(z_i-b_i)D^{i-p}=0\right\}.
+\] Here \(C_i\) is a layer cost, not the code cost \(C_n^*\). Each
+minimum exists by coercivity. The zero-boundary representations of two
+consecutive segments concatenate. By the
+\href{https://doi.org/10.1111/j.2517-6161.1968.tb00749.x}{subadditive
+ergodic theorem}, \[
+F_{0,m}/m\longrightarrow\gamma_D=\inf_m \mathbb E F_{0,m}/m
+\quad\text{almost surely and in }L^1.
+\] Indeed, the shift on layers is ergodic, costs are nonnegative, and
+the direct choice \(z_i=b_i\) gives the integrable upper bound
+\((D^2-1)/6\) per layer in expectation. Its averaged second moments are
+uniformly bounded.
+
+\textbf{Theorem 2 (slope bounds).} Put \(\rho=1/(D^2-1)\). Then \[
+\frac{D-1}{2D}(1-\rho+\rho e^{-1/\rho})\le\gamma_D\le\frac{D^2-1}{6}.
+\] In the binary case the sharper inequalities are \[
+\frac{13395379}{75898944}\le\gamma_2\le
+\frac{650271427}{3662496000}.
+\]
+
+\subsubsection{2.1. Infimal convolution as a stationary slope
+operation}\label{infimal-convolution-as-a-stationary-slope-operation}
+
+Let \(V_i(s)\) be the minimum cost of representing
+\(\sum_{a<i}b_aD^a+sD^i\) with the first \(i\) layers. Initially \(V_0\)
+is zero at zero and infinite elsewhere. Write \(M_i=\min_s V_i(s)\).
+Then \[
+W_i(k)=\min_{s\in\mathbb Z}\{V_i(s)+C_i(k-s)\},\qquad
+V_{i+1}(r)=W_i(b_i+Dr).
+\] For a finite convex sequence \(V\), use the points
+\(\Delta V(j)=V(j)-V(j-1)\) on the real line. A layer cost has a
+two-sided homogeneous Poisson slope process \(\Pi_i\) of intensity one.
+Treat the initial slope process as empty, with \(W_0=C_0\).
+
+If \(X_i^{\mathrm{sl}}\) is the old slope process, the slopes of \(W_i\)
+form the sorted union \(Y_i^{\mathrm{sl}}=X_i^{\mathrm{sl}}\cup\Pi_i\).
+To see this, start at the two unrestricted minima. Increasing their
+total index by \(r\) costs the \(r\) smallest positive increments in the
+two lists: any counter-move is unnecessary, and the chosen increments
+form a prefix on each side. Decreasing the index gives the same
+statement for the negative slopes in order of absolute value. This
+proves the assertion by induction and preserves convexity.
+
+Successive differences of \(V_{i+1}\) are sums of \(D\) consecutive
+merged slopes. Conditional on the merged sequence with its indexing, the
+alignment of the blocks is uniform modulo \(D\). A translation reindexes
+the ordered points by a common shift, which has no effect on this
+uniform offset. Hence the point processes are stationary in
+\textbf{space}, by induction: translating the merged slopes by \(u\)
+translates their block sums by \(Du\). This is not a stationarity
+assumption in the layer index. The processes have locally finite,
+strictly increasing, two-sided unbounded sequences of slopes after the
+first step. Finite stationary intensity rules out a point exactly at
+zero; the independent new process creates no ties.
+
+Let \(\rho_i\) be the intensity of \(X_i^{\mathrm{sl}}\). Keep one left
+endpoint every \(D\) points, displace each retained point to the mean of
+its block, and then dilate space by \(D\). The first and third
+operations divide intensity by \(D\) each. For the second, a stationary
+marked point with position \(x\) and translation-invariant displacement
+\(v\) has intensity measure \(dx\,\nu(dv)\); integrating
+\(1_{\{x+v\in[0,1)\}}\) preserves its mass per unit length, with no
+independence or moment condition on \(v\). This argument also works with
+extra translation-invariant marks. Thus \[
+\rho_0=0,\qquad \rho_{i+1}=(1+\rho_i)/D^2,\qquad
+\rho_i=(1-D^{-2i})/(D^2-1).
+\] Let \(Z_i\) be the distance from zero to \(X_i^{\mathrm{sl}}\),
+taking \(Z_0=\infty\). The distance to \(\Pi_i\) has independent
+exponential law of rate two. With probability \(1/D\) the random residue
+class contains the minimizing index of \(W_i\); otherwise the increase
+is at least the smaller of the two adjacent increases, and is exactly
+that for \(D=2\). Therefore \[
+\mathbb E(M_{i+1}-M_i)\ge\frac{D-1}{D}\int_0^\infty e^{-2t}\Pr(Z_i>t)\,dt.
+\] Use \(\Pr(Z_i>t)\ge(1-2\rho t)_+\) and \(M_m\le F_{0,m}\) to obtain
+the general lower bound. For \(D=2\) the first-step expected increase is
+\(1/4\), as it should be.
+
+\subsubsection{2.2. The free endpoint has the same
+rate}\label{the-free-endpoint-has-the-same-rate}
+
+We record a boundary repair argument that will be used twice. With
+probability tending to one, uniformly in \(m\) layers and signs, \[
+T_i^\pm(k)\le C(k+\ln m)\quad(1\le k\le m),\qquad
+T_i^\pm(k)\ge ck\quad(C\ln m\le k\le m).
+\] These follow by Chernoff bounds for sums of exponentials and a union
+bound over the layers and ranks. A vector of cost \(O_P(m)\) has
+\(\max_i|z_i|=O_P(\sqrt m+\ln m)\) by summing the lower growth bound,
+and \(\sum_i|z_i|=O_P(m)\) because there are only
+\(\mathrm{Poisson}(2m)\) candidate points with distance at most one and
+each remaining unit costs at least one.
+
+For the free-end minimizer, \(\sum_{a<m}(z_a-b_a)D^a\) is zero modulo
+\(D^m\). The carries \[
+s_i=D^{-i}\sum_{a<i}(z_a-b_a)D^a
+\] are integers with
+\(\sum_{i=1}^m|s_i|\le\sum_a|z_a-b_a|/(D-1)=O_P(m)\). Among the last
+\(\lfloor m^{3/4}\rfloor\) indices \(i<m\), one has
+\(|s_i|=O_P(m^{1/4})\). Retain digits below \(i\), set \(z_i=b_i-s_i\)
+and set \(z_a=b_a\) above \(i\). The total becomes exact at extra cost
+at most \(O_P(m^{1/2}+m^{3/4}\ln m)=o_P(m)\) by the upper growth
+estimate. Since \(M_m\le F_{0,m}\) and the direct representation gives
+uniform integrability after normalization, the difference divided by
+\(m\) tends to zero also in \(L^1\). Hence
+\(\mathbb E M_m/m\to\gamma_D\).
+
+\subsubsection{2.3. Binary spacing
+formulas}\label{binary-spacing-formulas}
+
+For a stationary simple point process \(X\) of intensity \(r>0\)
+unbounded in both directions, use \(\mathbb E_X\) for a typical-point
+mean: \(r\mathbb E_X h=\mathbb E\sum_{x\in X\cap[0,1)} h(X,x)\) for
+translation-invariant marks \(h\). Let \(G\) be its next gap, \(G_k\)
+the distance to the \(k\)th successor, and \(N_X(t)=\#(X\cap(0,t])\). By
+integration over successive intervals and by counting points whose
+\(k\)th successor lies in the same interval, \[
+\Pr(\operatorname{dist}(0,X)>t)=r\mathbb E_X(G-2t)_+,\qquad r\mathbb E_X G=1,
+\] \[
+\mathbb E(N_X(t)-k)_+=r\mathbb E_X(t-G_k)_+.
+\] In particular \[
+q^2\int_0^\infty e^{-qt}\mathbb E(N_X(t)-k)_+\,dt=r\mathbb E_X e^{-qG_k}.
+\] The next gap has the same marginal distribution after shifting the
+distinguished point to its successor, by the marked displacement
+argument in Section 2.1. For point process and Poisson conditioning
+background see
+\href{https://www.math.kit.edu/stoch/~last/seite/lehrbuch_poissonp/media/lastpenrose2017.pdf}{Last
+and Penrose, Chapters 4, 8 and 9}.
+
+In the remainder of Section 2 take \(D=2\), suppress the superscripts on
+the slope processes and put \(a_i(q)=\mathbb E_{X_i}e^{-qG}\) and
+\(U_i(q)=\rho_i a_i(q)\), taking \(U_0=0\). Integration of the exact
+binary increment gives \[
+\mathbb E(M_{i+1}-M_i)=\tfrac14[1-\rho_i+U_i(1)].
+\] If \(s_1,s_2,s_3\) are consecutive gaps in \(Y_i\) starting at a
+typical point, the gap between two adjacent block sums is
+\(s_1+2s_2+s_3\). Conditional alignment is uniform, so \[
+U_{i+1}(q)=\frac{1+\rho_i}{4}\mathbb E_{Y_i}
+ e^{-q(s_1+2s_2+s_3)}.
+\]
+
+\subsubsection{2.4. A bound at large Laplace
+parameters}\label{a-bound-at-large-laplace-parameters}
+
+Since \(s_1+2s_2+s_3\ge G_3\), a bound on \(\mathbb E(N_{Y_i}(t)-3)_+\)
+suffices. For \(P_t\sim\mathrm{Poisson}(t)\) and integer \(x\ge0\), \[
+\mathbb E(x+P_t-3)_+
+\le\mathbb E(P_t-3)_++x\Pr(P_t\ge3)+(x-1)_+ .
+\] The first additional point contributes \(\Pr(P_t\ge3)\) in
+expectation and later ones contribute at most one each. Substitute
+\(x=N_{X_i}(t)\), independent of \(P_t\), and integrate against
+\(q^2e^{-qt}dt\). The three terms yield \[
+U_{i+1}(q)\le\tfrac14\left[
+(1+q)^{-3}+\rho_i(4q+1)(1+q)^{-4}+U_i(q)\right].
+\] The middle integral follows by taking the negative derivative of
+\(\int e^{-qt}\Pr(P_t\ge3)dt=1/[q(1+q)^3]\) over \(t\in[0,\infty)\).
+Since \(\rho_i\to1/3\), \[
+\limsup_i a_i(q)\le B(q)=\frac{7q+4}{3(1+q)^4}.
+\]
+
+\subsubsection{2.5. Retaining the first old
+point}\label{retaining-the-first-old-point}
+
+Viewed from a typical point of \(Y_i\) for \(i\ge1\), the new Poisson
+process to the right is still independent of the old configuration. This
+holds by independence when the starting point is old, and by the Poisson
+Mecke formula when it is new. Denote the first two old positions
+strictly to the right by \(b,b+g\). Delete all old points to the right
+except the first one. This leaves the first successor distance
+unchanged, and can only increase the second and third successor
+distances. Since \(s_1+2s_2+s_3=G_2+G_3-G_1\), the deleted process gives
+a \textbf{lower} estimate of the exponential.
+
+Write \(L_{w_1,\ldots,w_j}(b)\) for the mean exponential of the negative
+weighted gaps when a single point at \(b\) is added to the Poisson
+process. Conditioning on its first random arrival gives
+\(L_\varnothing=1\) and \[
+L_{w_1,\ldots,w_j}(b)=
+e^{-(1+w_1)b}\prod_{a=2}^j(1+w_a)^{-1}
++\int_0^b e^{-(1+w_1)u} L_{w_2,\ldots,w_j}(b-u)\,du .
+\] Successive integration gives \[
+L_1=(1+e^{-2b})/2,\quad L_{2,1}=1/6+e^{-2b}/2-e^{-3b}/6,
+\] \[
+L_{1,2,1}=1/12+f_1(b),\qquad f_1(b)=(b/2-1/12)e^{-2b}+e^{-3b}/6 .
+\] If the distinguished point is old, \(b\) has the typical old gap
+distribution. At a new point, \(b\) has the forward recurrence
+distribution of the old process, found by integrating over each old
+interval. Thus \[
+a_{i+1}(1)=\frac1{12}+\frac{\rho_i}{1+\rho_i}
+\mathbb E_{X_i}\left[f_1(G)+\int_0^G f_1(t)dt\right]+E_i,\qquad E_i\ge0.
+\] Direct integration gives \[
+f_1(x)+\int_0^x f_1(t)dt=\tfrac5{36}+h_1(x),\qquad
+h_1(x)=(x/4-1/6)e^{-2x}+e^{-3x}/9.
+\] We have \(h_1(x)\ge-e^{-9x/2}/18\) since
+\(\tfrac92x-3+2e^{-x}+e^{-5x/2}\) is convex with zero value and
+derivative at zero. Consequently \[
+\liminf_i a_i(1)\ge\frac1{12}+\frac14\left[\frac5{36}-\frac{B(9/2)}{18}\right].
+\]
+
+\subsubsection{2.6. Controlling the deletion error from
+above}\label{controlling-the-deletion-error-from-above}
+
+Condition on the old configuration and put \(y=b+g\). Deletions make no
+difference when two or more new arrivals appear before \(y\). When there
+are no arrivals before \(y\), the true exponential is at most
+\(e^{-2y+b}\); the deleted model has conditional expectation
+\(e^{-2y+b}/6\), because the following two exponential spacings have
+weights 2 and 1. When exactly one new point occurs at \(x<y\), the true
+exponential is \(e^{-y-|x-b|}\) and its deleted-model expectation is
+half this. Integrating the zero- and one-point cases gives the
+conditional error bound \[
+\tfrac56 e^{-2b-3g}+\tfrac12 e^{-2y}\int_0^y e^{-|x-b|}\,dx
+=e^{-2b-2g}(1-e^{-b}/2+e^{-g}/3)=:Q(b,g).
+\] Writing \(G'\) for the old gap after \(G\), the old-start and
+new-start averages therefore give \[
+E_i\le\frac{\rho_i}{1+\rho_i}\mathbb E_{X_i}
+\left[Q(G,G')+\int_0^G Q(t,G')dt\right].
+\] The bracket equals \[
+e^{-2G'}\left(\tfrac13+\tfrac12 e^{-2G}-\tfrac13e^{-3G}\right)
++\tfrac16 e^{-3G'}(1+e^{-2G}).
+\] The gaps need not be independent. Their equal marginal distributions
+and Hölder's inequality give \(\mathbb E_{X_i} e^{-aG-bG'}\le a_i(a+b)\)
+for \(a,b>0\). It follows that \[
+\limsup_i E_i\le\tfrac14 R_0,\qquad
+R_0=\frac{B(2)}3+\frac{B(3)}6+\frac{B(4)}2+\frac{B(5)}6
+=\frac{3135427}{77760000}.
+\] Also \(h_1(x)\le (x/4-1/18)e^{-2x}\le (3/40)e^{-x}\): the maximum of
+\((x/4-1/18)e^{-x}\) occurs at \(x=11/9\) and \(e^{11/9}>10/3\). Set
+\(A=\limsup_i a_i(1)\). The preceding identities imply \[
+A\le \frac1{12}+\frac14\left(\frac5{36}+\frac3{40}A+R_0\right).
+\] Finally Section 2.2 and the exact expected increments place
+\(\gamma_2\) between \(1/6+\liminf_i a_i(1)/12\) and
+\(1/6+\limsup_i a_i(1)/12\). Substitution gives the rational bounds in
+Theorem 2. The calculation does not assume time-stationarity of the old
+slopes, a fixed carry cutoff, or a fitted constant.
+
+\subsection{3. Selecting the empirical crossing without assuming
+independence}\label{selecting-the-empirical-crossing-without-assuming-independence}
+
+Here and below let \(X\) again denote a data weight. Take \(t_n\)
+satisfying \(m(t_n)=T/n\) where \(m(t)=\mathbb E Y_t(X)\). Since
+\(X/t\le Y_t<DX/t\), the threshold lies in a fixed positive compact
+interval, which we enlarge slightly to \(I\). Continuity follows by
+dominated convergence. Choose a fixed depth \(p\ge0\) sufficiently large
+that \(tD^{-p}\) stays strictly inside the support for \(t\in I\).
+Across \(t<t'\) the weights in \((tD^{-p},t'D^{-p}]\) alone give
+\(m(t)-m(t')\ge c(t'-t)\) on \(I\). The variance of \(Y_t\) is uniformly
+bounded. Thus the root is unique and Chebyshev at either side of it
+gives \[
+\Pr(|\tau-t_n|>M/\sqrt n)\le C/M^2
+\] for fixed \(M\) and all sufficiently large \(n\).
+
+A candidate critical label \(i\) at level \(k\) has threshold
+\(t=D^kX_i\) with density \(p_k(t)=D^{-k}f(tD^{-k})\). Given a
+candidate, the other \(n-1\) observations are independent with their
+original distribution. For crossing it is necessary that \[
+T-DD^{-k}<S_{-i}(t)\le T-D^{-k}.
+\] Reserve half of those observations. Mark those in cells \(K_t=p,p+1\)
+and expose all unmarked observations. There are at least \(cn\) marked
+ones except with probability \(e^{-cn}\); conditional on the labels, the
+remaining random sum is a translate of \(dD^{-p-1}\) times a binomial
+variable with success probability uniformly separated from zero and one.
+The interval has length \(dD^{-k}\) and contains at most
+\(1+\lfloor D^{p+1-k}\rfloor\) grid points. The maximum binomial mass
+bound gives a crossing probability at most
+\(C(1+D^{-k})/\sqrt n+e^{-cn}\), even after fixing the other half.
+
+Summing over \(n\) labels and integrating over the interval of width
+\(2M/\sqrt n\) shows \(|k|=O_P(1)\), since \[
+\sum_{k\in\mathbb Z}(1+D^{-k})\sup_{t\in I}p_k(t)<\infty.
+\] In all transfer arguments first restrict to
+\(|\tau-t_n|\le M/\sqrt n\) and \(|k|\le K_0\). The probability outside
+can be made arbitrarily small by first choosing \(M\), then \(K_0\). For
+finite support consider only candidates with nonzero density.
+
+\textbf{Half-sample transfer.} If a bad event on one designated half of
+the noncritical observations has probability at most \(\delta\)
+uniformly for the deterministic candidate thresholds, reserving the
+other half for the crossing bound makes its actual crossing probability
+within the restriction at most \(C_{M,K_0}\delta+o(1)\). Both halves can
+be bounded separately. This transfers estimates of tightness as well as
+vanishing bad-event probabilities.
+
+\subsubsection{3.1. A joint bound for a central
+word}\label{a-joint-bound-for-a-central-word}
+
+Fix integers \(m_0\ge p+1\) sufficiently large, \(B\ge1\), and
+\(m=m_0+B\). Define \[
+r=\lfloor D^mR\rfloor\bmod D^B.
+\] Away from a true crossing use the same formula with \(R=(T-S(t))/d\).
+Optionally expose all labels and locations hitting a union of
+deterministic windows of probability \(o(1)\), denoting that information
+by \(\mathcal W\). Assume these windows miss the anchor cells and leave
+mass at least \(cD^{-\alpha m}\) in each cell \(m_0,\ldots,m\). More
+than \(n/2\) hits have probability exponentially small. Remaining
+observations are independent under the distribution conditioned to miss
+the windows.
+
+Split these observations into two groups of sizes at least \(cn\). In
+the first use the anchor binomial variable as above. Its variations
+change \(D^mR\) by multiples of \(D^{m-p-1}\) and therefore do not
+affect \(r\). In the second group expose which observations have
+\(K_t\le m\), and the values of all others. Except for an exponentially
+small event there are at least \(cn\) retained observations. The
+retained observations contribute integers \[
+A_j=(D^{m-j}-1)/d,\qquad j=K_t,
+\] with a minus sign, plus a fixed shift inside the floor. Indeed the
+subtracted \(1/d\) per retained observation is deterministic once their
+count is fixed.
+
+At nonzero frequency \(l\bmod D^B\), let \(v\) be the highest exponent
+for which \(D^v\) divides \(l\), and let \(j=m_0+v\). The two characters
+for \(j,j+1\) are separated by at least \(1/D\) of a turn since \[
+l(A_j-A_{j+1})/D^B=l/D^{v+1}.
+\] This holds also for composite \(D\). Extracting equal masses
+\(cD^{-\alpha m}\) from these two atoms bounds the modulus of one
+characteristic function by \(1-c'D^{-\alpha m}\), with no squaring of
+the small masses. Fourier inversion gives maximum residue probability at
+most \(D^{-B}+\exp(-cnD^{-\alpha m})\). Use the first group to bound
+crossing given the second, then integrate candidate densities. For any
+bad set of residues \(E(\mathcal W)\), \[
+\begin{aligned}
+&\Pr(r\in E(\mathcal W),\ \text{crossing within the restriction})\\
+&\qquad\le C_{M,K_0}\!
+\sup_{i,k,t}\mathbb E_{i,k,t}[\#E(\mathcal W)]
+\big(D^{-B}+e^{-cnD^{-\alpha m}}\big)+o(1).
+\end{aligned}
+\] The expectation is for the fixed candidate, not a posterior
+conditioning on crossing. The exponentially unlikely failures above can
+be integrated even before using the factor \(n^{-1/2}\). In particular
+when \(D^B e^{-cnD^{-\alpha m}}\to0\), a bad event of uniformly
+vanishing probability under independent uniform \(r\) and
+deterministic-threshold windows has vanishing probability at the true
+crossing. This is a one-direction transfer for rare events, not a full
+total-variation equivalence or a distributional central limit theorem.
+
+\subsection{4. A budget at the ends, and the off-critical
+scales}\label{a-budget-at-the-ends-and-the-off-critical-scales}
+
+\subsubsection{4.1. A digitwise feasible
+budget}\label{a-digitwise-feasible-budget}
+
+For \(j=k+1,\dots,\lceil L/\alpha\rceil\), spend the corresponding digit
+of the terminating expansion of \(R\) by shortening at most \(d\)
+observations near \(u_j\) from the left. Use one designated half-sample
+and disjoint intervals \(((1-\eta)u_j,u_j)\) with \(0<\eta<1-1/D\). For
+a missing observation pay \(u_j\) in slack, not in move cost. Leave the
+entire deeper tail unused at cost \(O(n^{-1/\alpha})\). With bounded
+support \(u_j\le X_{i_*}/D\le b/D\), so the construction never needs a
+positive density lower bound at the upper endpoint of the support.
+
+For a deterministic candidate, budget all \(d\) slots without looking at
+the digits. Pay the nearest left distances for available observations
+and \(u_j\) for each missing one. For \(x\le\eta u_j\), the probability
+of fewer than \(d\) observations within distance \(x\) on the left is
+bounded by \[
+C[1+(n u_j^{\alpha-1}x)^d]\exp(-c n u_j^{\alpha-1}x).
+\] Indeed the density on the relevant windows is bounded above and below
+by constant multiples of \(u_j^{\alpha-1}\) under the candidate
+restriction. Integrating in \(x\), and adding \(u_j\) times the
+probability of shortage at the full window, gives expected cost
+\(O(1/(n u_j^{\alpha-1}))\) per layer. Markov's inequality and
+half-sample transfer yield \[
+G_n=O_P\left(\frac1n\sum_{j=-K_0}^{\lceil L/\alpha\rceil}D^{(\alpha-1)j}
++n^{-1/\alpha}\right)
+\] with the restriction understood. This proves all claimed upper
+orders. If \(\alpha=1\), any prescribed \(O(\ln L)\) end layers in this
+range cost only \(o_P(L/n)\).
+
+\subsubsection{4.2. A necessary near-boundary
+condition}\label{a-necessary-near-boundary-condition}
+
+For an optimal solution, the slack identity of Section 1 is an equality
+without slack. Every multi-step change decomposes into adjacent changes
+of nonnegative individual costs \(|X_i-u_j|\); each boundary is crossed
+at most once by the same label. On \(G_n<g\), every changed step
+therefore has \(|X_i-u_j|\le g\). This condition covers intermediate
+steps, not just final lengths. For the critical label and
+\(|k|\le K_0\), its only possible such step for \(g=o(1)\) is the
+zero-cost reversal at \(j=k\): every other boundary is a uniformly
+positive distance away.
+
+The following elementary estimates use a deterministic candidate and
+only noncritical observations. For \(u_j\ge2g\), a given hit has
+probability at most \(Cg u_j^{\alpha-1}\) near zero, at most \(Cg\) in a
+fixed positive compact range, and at most \(Cg e^{-c u_j}\) for large
+\(u_j\). For \(u_j<2g\) a hit forces \(X_i<3g\). The estimates are
+uniform on the fixed threshold compact set. An event depending on the
+combined samples is bounded by splitting it between the two halves as in
+Section 3.
+
+\subsubsection{\texorpdfstring{4.3. Lower bound for
+\(\alpha>1\)}{4.3. Lower bound for \textbackslash alpha\textgreater1}}\label{lower-bound-for-alpha1}
+
+Put \(a=n^{-1/\alpha}\) and \(g=\delta a\), with \(0<\delta<1\). Choose
+a large integer \(J_0\) and set \(m_0=\lfloor L/\alpha\rfloor-2J_0\),
+\(B=J_0\). Only exclude changes at \textbf{deeper} levels \(j>m_0\). By
+the preceding union bound the probability of any noncritical hit there
+is at most \[
+C\{n g(D^{2J_0}a)^{\alpha-1}+n g^\alpha\}
+\le C(\delta D^{2J_0(\alpha-1)}+\delta^\alpha)
+\] for the fixed candidate, and the transfer multiplies this by a fixed
+constant plus a vanishing error. For the infinitely many \(u_j<2g\) we
+count \(X_i<3g\) just once. The critical label cannot change at such
+depths. If no changed step is deeper than \(m_0\), exact Kraft equality
+forces \(R\) to be a multiple of \(D^{-m_0}\). Its next \(B\) digits are
+zero, with probability at most \[
+C_{M,K_0}\{D^{-J_0}+\exp(-cD^{\alpha J_0})\}+o(1)
+\] by Section 3.1 with no windows. Choose the restriction first, then
+\(J_0\), then \(\delta\) small. This proves the lower order. It does not
+exclude the many possible small-cost changes at fixed shallow levels.
+
+\subsubsection{\texorpdfstring{4.4. Lower bound for
+\(0<\alpha<1\)}{4.4. Lower bound for 0\textless\textbackslash alpha\textless1}}\label{lower-bound-for-0alpha1}
+
+Take \(g=\delta/n\). The total possible absolute residual contributed by
+noncritical steps with cost at most \(g\) is bounded by \[
+Z=\sum_{j\in\mathbb Z}D^{-j}\sum_{i\ne i_*}1_{\{|X_i-u_j|\le g\}} .
+\] For a deterministic candidate the expectation is
+\(O(ng+ng^{\alpha+1})=O(\delta)\). For \(2g\le u_j\le1\), sum
+\(Cng u_j^\alpha\) geometrically; above one use the tail estimate; below
+\(2g\) use \(n\Pr(X<3g)\sum_{u_j<2g}D^{-j}\). Thus the probability that
+\(Z>\eta\) is at most \(C_{M,K_0}\delta/\eta+o(1)\) after transfer.
+
+Fix \(m_0\ge\max(K_0,p+1)\) sufficiently large. The critical label
+contributes either zero or \(D^{-k}\), a multiple of \(D^{-m_0}\).
+Therefore \(G_n<g\) and \(Z\le\eta\) force \(R\) within \(\eta\) of that
+grid. Among \(D^B\) residues of \(\lfloor D^{m_0+B}R\rfloor\) at most
+\(2\eta D^{m_0+B}+2\) fit this constraint. For fixed \(B\), Section 3.1
+gives probability at most \(C_{M,K_0}(2\eta D^{m_0}+2D^{-B})+o(1)\).
+Choose \(B\) large, \(\eta\) small, then \(\delta\) small. This proves
+the lower order without assuming independent costs after conditioning on
+\(\tau\).
+
+\subsection{5. The critical transfer from actual Huffman
+lengths}\label{the-critical-transfer-from-actual-huffman-lengths}
+
+Assume \(\alpha=1\), write \(f_0=f(0+)\) and choose \[
+J=\lceil4\log_D L\rceil,\qquad m=\lfloor L-4\log_D L\rfloor,\qquad
+B=m-J+1,\qquad W=L^2/(nf_0).
+\] Then \(B/L\to1\), \(u_J=O(L^{-4})\) and \(u_m\asymp L^4/n\). Around
+each \(u_j\), \(J\le j\le m\), take the two half-windows of width \(W\).
+They are disjoint for large \(n\). At a deterministic candidate
+threshold expose the window labels and positions. The conditions of
+Section 3.1 hold with \(m_0=J-1\), since removal of intervals of length
+\(W\) is negligible relative to \(D^{-m}\), and \(nD^{-m}\ge L^4\).
+
+\subsubsection{5.1. Independent streams at a deterministic
+threshold}\label{independent-streams-at-a-deterministic-threshold}
+
+Record distances \(nf_0|X_i-u_j|\le L^2\) on either side. A noncritical
+sample hits the entire window union with probability \(p_W=O(L^3/n)\).
+Coupling each Bernoulli hit to a Poisson count of the same mean and
+using common conditional marks makes the joint total variation error at
+most \(O(np_W^2)=O(L^6/n)\). The resulting windows are independent
+Poisson processes of intensities \[
+(1-1/n)\, f(u_j\pm x/(nf_0))/f_0,\qquad 0\le x\le L^2.
+\] They lie uniformly between \(1-\epsilon_n\) and \(1+\epsilon_n\) for
+some \(\epsilon_n\to0\). Couple by thinning between those two
+homogeneous fields. It is not necessary that \(\epsilon_n L^3\to0\).
+Adding candidates can only lower an exact-target minimum, and
+multiplying a homogeneous rate by \(v\) divides the unrestricted cost in
+distribution by \(v\).
+
+Associate the left side of level \(j=m-a\) with positive units and the
+right side with negative units in Section 2. Set costs beyond observed
+ranks to infinity. For uniform independent \(r\in\{0,\dots,D^B-1\}\) the
+resulting restricted minimum divided by \(L\) converges in probability
+to \(\gamma_D\). Indeed the unrestricted comparison costs are \(O_P(L)\)
+and any omitted arrival alone costs more than \(L^2\). Both homogeneous
+fields have at least \(\lceil L\rceil\) arrivals in every half-window
+except with probability \(O(L)e^{-cL^2}\), and the growth estimates of
+Section 2.2 apply uniformly. The number of points within scaled distance
+one over all half-windows is \(O_P(L)\).
+
+By Section 3.1 all of these high-probability events transfer to the
+actual candidate and actual word \(r=\lfloor D^mR\rfloor\bmod D^B\).
+Denote the resulting fixed-end minimum by \(F_B^{\mathrm{win}}\). We
+have proved \[
+F_B^{\mathrm{win}}/L\xrightarrow{P}\gamma_D.
+\]
+
+\subsubsection{5.2. From the window minimum to a feasible
+code}\label{from-the-window-minimum-to-a-feasible-code}
+
+Each left candidate shortens a label from \(h+j\) by one, and each right
+candidate lengthens one from \(h+j-1\). Windows are disjoint, so these
+operations use different labels. Their total residual consumption is
+exactly \(rD^{-m}\) and their total Lagrangian cost is
+\(F_B^{\mathrm{win}}/(nf_0)\). Use Section 4.1 for the digits at
+\(k+1,\dots,J-1\) and \(m+1,\dots,\lceil L\rceil\). These additional
+left intervals miss the central windows since \(1-\eta>1/D\) and
+\(W=o(u_m)\). Missing digits and the deeper tail are charged as slack.
+All \(O(\ln L)\) end layers cost \(o_P(L/n)\), so Kraft feasibility and
+the slack identity imply \[
+nf_0 G_n\le F_B^{\mathrm{win}}+o_P(L).
+\]
+
+\subsubsection{5.3. From the true optimum to the window
+minimum}\label{from-the-true-optimum-to-the-window-minimum}
+
+First, \(H_n=O_P(L)\) here without invoking the general sparsity proof.
+A changed label costs at least the distance to the nearest boundary. The
+number of labels within \(1/n\) of any geometric boundary is \(O_P(L)\)
+by half-sample transfer: boundaries below \(1/n\) fit into \([0,2/n]\),
+the intermediate range has \(O(L)\) intervals, and the upper tail is
+summable. All other changed labels cost more than \(1/n\) each. Section
+4.1 gives the claim.
+
+Suppose a label moves from offset \(K\) to \(K'\) by at least two steps;
+write \(Y=D^{-K},Y'=D^{-K'}\). Its cost is at least
+\(d\tau\max(Y,Y')/D^2\). For a shortening, compare the last threshold
+\(\tau Y'/D\) to the original weight at most \(\tau Y'/D^2\); for a
+lengthening, compare the original weight greater than \(\tau Y/D\) to
+the second threshold \(\tau Y/D^2\). Their total absolute change of
+residual is \(O_P(G_n)\), thus \(o_P(1)\) after multiplication by
+\(D^m\).
+
+Since \(G_n<W\) with probability tending to one, every central one-step
+move belongs to a window. Let \(z_a\) be its signed net count. Opposing
+moves can be canceled and the cheapest remaining candidates selected, so
+\[
+\sum_a|z_a|\le H_n,\qquad
+\sum_a C_a^{\mathrm{win}}(z_a)\le nf_0G_n .
+\] A one-step move at \(j<J\) is a multiple of \(D^B\) in units of
+\(D^{-m}\), and one at \(j>m\) contributes less than one unit in
+absolute value. Using exact Kraft equality and allowing for the floor
+and the multi-step error yields \[
+\sum_a z_aD^a-r=qD^B+e,\qquad q,e\in\mathbb Z,\quad e=O_P(L).
+\] Add the ordinary signed digits of \(-e\) to the bottom \(O_P(\ln L)\)
+places, at most \(d\) per place. By the growth bounds all required ranks
+are available; the maximum previous count is \(O_P(\sqrt L+\ln L)\), so
+this costs \(O_P((\sqrt L+\ln L)\ln L)=o_P(L)\). The corrected counts
+have sum of absolute values \(O_P(L)\) and match modulo \(D^B\). The
+high-end cut in Section 2.2 now makes the sum exact at cost \(o_P(L)\)
+while remaining within the observed ranks. Thus \[
+F_B^{\mathrm{win}}\le nf_0G_n+o_P(L).
+\] This completes the gap proof. The two endpoint repairs are necessary:
+simply dropping the exterior levels need not produce a central
+zero-boundary solution.
+
+\subsubsection{5.4. A screening implication, not an expected-time
+theorem}\label{a-screening-implication-not-an-expected-time-theorem}
+
+For \(a>0\), count labels whose cheapest alternative length has regret
+at most \(aL/(nf_0)\). At fixed threshold the \(B\sim L\) central
+neighborhoods are disjoint and their expected total count is
+\(2aL^2(1+o(1))\). Exterior neighborhoods contribute \(O(L\ln L)\) in
+expectation: combine boundaries below order \(L/n\), sum the upper tail,
+and count the remaining exterior layers. Variance on either half is at
+most its expected count. Transfer and add both halves. Lower clipping is
+irrelevant with high probability since \(\max_i X_i=O_P(\ln n)\) and
+levels near length one have thresholds of order \(n\). Consequently if a
+budget \(U_n\) satisfies \(nf_0U_n/L\to\gamma_D\) in probability, the
+number of labels retained by the regret screen at \(U_n\) divided by
+\(L^2\) converges in probability to \(2\gamma_D\), by monotonicity and
+deterministic sandwiching. A particular finite-state heuristic must
+establish that budget hypothesis separately. No expectation,
+implementation exactness or worst-case speedup follows.
+
+\subsection{6. Sparse corrections for every power-law density in Theorem
+1}\label{sparse-corrections-for-every-power-law-density-in-theorem-1}
+
+A global cost bound alone is too weak to prove the off-critical Hamming
+statement. Instead we use an exchange between two neighboring depths.
+All random estimates in this section are simultaneous for optimal
+vectors. The constant \(j_0\) below can be chosen arbitrarily large
+after fixing the crossing restriction.
+
+\subsubsection{6.1. Dropping the nesting restriction without changing
+the
+optimum}\label{dropping-the-nesting-restriction-without-changing-the-optimum}
+
+Use a finite maximum depth \(M'\ge\max(n,\max_i\hat\ell_i)\), chosen
+after observing the sample. Every optimal code is covered: Kraft
+equality gives a full prefix tree, with \((n-1)/d\) internal nodes. At
+each label \(i\) and absolute depth \(l=1,\ldots,M'\) place a coin of
+width \(D^{-l}\) and cost \(X_i\). A nested choice using the first
+\(\ell_i\) coins of each label has total width
+\((n-\sum_iD^{-\ell_i})/d\). Consider the unrestricted coin minimum with
+\textbf{exact} target \((n-1)/d\), an integer. No lower bound on the
+number of coins per label is imposed at this stage.
+
+Every minimizing coin choice is nested. If a depth \(l\ge2\) coin is
+used but its predecessor is not, replace it by its predecessor. The
+original total selected width at depths at least \(l\) was a positive
+multiple of \(D^{1-l}\), since all shallower widths and the target are
+multiples of that number. Excluding the replaced coin, at least
+\(dD^{-l}\) remains there. Delete precisely that much among these other
+deep coins. Such deletion is possible for any finite collection of
+powers of \(D\) no larger than \(D^{-l}\) with sufficient total: take
+widths largest first, always stopping at the remaining target, which is
+a multiple of the current width. The replacement preserves cost and the
+deletion strictly reduces it, a contradiction. A nested exact-target
+choice has Kraft equality; no label can have length zero for \(n>1\).
+This proves equivalence, and \textbf{every} optimal code is optimal in
+the unrestricted coin problem. Intermediate comparisons may therefore
+break nesting. This is the coin-collector principle used in
+package-merge; its role here is to justify an exchange for a random
+optimum.
+
+At any depth, the selected coins must be the cheapest ones of that
+cardinality. We may exclude equal weights, a null event. Let \(z_j\) be
+the threshold count minus the optimal count at depth \(h+j\). At depths
+at least two the threshold selects \(X_i\le u_j\). Positive \(z_j\)
+means that the \(z_j\) closest weights to \(u_j\) on the left have been
+removed, negative \(z_j\) that the \(|z_j|\) closest on the right have
+been added. Include equality on the left. At depth one there is no
+change. Width accounting gives \[
+\sum_j z_jD^{-j}=R.
+\] For any comparison preserving total width, the change in raw cost
+equals the change in the sum of per-coin regrets: the signed cost of
+selecting a coin net of \(d\lambda_*D^{-h-j}\) is \(X_i-u_j\). Thus each
+changed coin costs its distance to \(u_j\) relative to the threshold.
+Except for at most one critical coin all such costs are strictly
+positive.
+
+\subsubsection{6.2. A coarse starting
+bound}\label{a-coarse-starting-bound}
+
+If no coin changes there is nothing to bound. Otherwise let \(j_*\) be
+the first level with \(z_{j_*}\ne0\). The sign must be positive: a
+negative sign and \(R\ge0\) force enough positive width below it to undo
+one negative change and an exactly equal collection of positive changes.
+The same deletion argument as above gives this collection, and undoing
+strictly improves the cost because at most one changed coin can cost
+zero. Likewise, the total negative width below this first positive
+change is strictly less than \(D^{-j_*}\).
+
+In fact \(D^{-j_*}=O_P(L)\), since some threshold-selected coin was
+removed there. More directly, the regret of that removal is
+\(u_{j_*}-X_i\le G_n\), so \[
+\tau D^{-j_*}\le\max_i X_i+G_n=O_P(L).
+\] Here the sum of regrets is exactly \(G_n\) because the optimum is
+full. Together with \(R=O_P(1)\) this proves
+\(\sum_j|z_j|D^{-j}=O_P(L)\) and hence \(\sum_{j\le j_0}|z_j|=O_P(L)\)
+for any fixed \(j_0\). No assertion about the unweighted sum far down
+the tree is used.
+
+\subsubsection{6.3. A local count
+envelope}\label{a-local-count-envelope}
+
+Fix \(\epsilon>0\) small. Choose \(\eta>0\) small enough that the
+windows \([(1-\eta)u_j,(1+\eta)u_j]\) are pairwise disjoint and then
+choose \(j_0>K_0+p+2\) sufficiently large. For \(j\ge j_0\) and
+\(x\le\eta u_j\), the one-sided probability over width \(x\) at \(u_j\)
+is between \((1-\epsilon/4)c u_j^{\alpha-1}x\) and
+\((1+\epsilon/4)c u_j^{\alpha-1}x\); here \(c\) is the coefficient in
+the density asymptotic. Put \(w_j=nc u_j^{\alpha-1}\) and let
+\(N_j^\pm(x)\) count the available observations on the respective sides
+within distance \(x\).
+
+For \[
+m=\left\lfloor\frac{L-\log_D(K_1L)}{\alpha}\right\rfloor
+\] with a fixed large \(K_1\), one can use nonnegative errors \(B_j\)
+satisfying simultaneously \[
+(1-\epsilon)w_jx-B_j\le N_j^\pm(x)\le(1+\epsilon)w_jx+B_j,\quad
+0\le x\le\eta u_j,\quad j_0\le j\le m,
+\] \[
+\sum_{j=j_0}^m B_j=O_P(L),\qquad \max_{j_0\le j\le m} B_j=O_P(\ln L).
+\] Here is an explicit justification. For a fixed candidate work on each
+half-sample, replacing \(n\) in \(w_j\) by that half's size. Use a grid
+at integer values of \(w_j x\), adding the final endpoint. At a grid
+value \(v\) the binomial mean is within \(\epsilon v/4\) of \(v\). The
+probability of error greater than \(\epsilon v/2+y\) relative to \(v\)
+is at most \(C e^{-c_\epsilon(v+y)}\) by the binomial Bernstein bound,
+since the excess above the mean deviation is at least
+\(\epsilon v/4+y\). Sum over the grid, then interpolate by monotonicity
+with an additive constant. Thus the required errors have uniformly
+exponential tails. Markov for their sum and a union bound for their
+maximum give the two assertions by half-sample transfer, with a constant
+added for the omitted label. No independence across levels is needed.
+
+\subsubsection{6.4. A strict contraction}\label{a-strict-contraction}
+
+Use the following comparison for \(j_0<j\le m\) whenever there are at
+least \(|z_{j-1}|+1\) candidates of each sign in the preceding window.
+If \(z_j\ge D\), restore the \(D\) most expensive of its removed coins.
+To offset that width, remove one selected coin at \(j-1\). If
+\(z_{j-1}<0\) this can undo an added coin, which would strictly improve
+the solution. If \(z_{j-1}\ge0\), remove the closest remaining selected
+coin on the left, of rank \(z_{j-1}+1\). When \(z_j\le-D\), undo the
+\(D\) most expensive additions by removing them and add one coin above;
+the signs and sides are reversed. The \(D\) changed coins exist by
+assumption on \(|z_j|\). Since the destination is an unrestricted coin
+comparison, no intermediate nesting assertion is needed.
+
+Let \(r=|z_j|\) and \(r'=|z_{j-1}|\). When \(r\ge D\), the preceding
+operation and optimality imply that the sum of the \(D\) largest
+distances among the \(r\) changes is at most the cost of the
+compensating coin. Its distance is bounded by \[
+A=\frac{r'+1+B_{j-1}}{(1-\epsilon)w_{j-1}},
+\] provided \(A\le\eta u_{j-1}\). If \(A\le\eta u_j\) as well, the
+changed distance of rank \(r-D+1\) is at most \(A/D\); hence \[
+r\le D-1+B_j+\frac{1+\epsilon}{1-\epsilon}\,D^{-\alpha}(r'+1+B_{j-1}).
+\] This also holds when \(r<D\). Crucially, the factor
+\(\theta=(1+\epsilon)D^{-\alpha}/(1-\epsilon)\) is less than one for
+every fixed \(\alpha>0\) if \(\epsilon\) is small enough.
+
+For clarity, the window condition is not presumed. On events with
+arbitrarily high probability \(|z_{j_0}|\le C_0L\) and
+\(\max B_j\le C_0\ln L\). Inductively suppose the previous bounds have
+held, so \[
+|z_{j-1}|\le C_0L\theta^{j-1-j_0}+C_1(1+\ln L).
+\] Uniformly over these levels \(w_{j-1}u_j\) is bounded below by a
+positive constant times \(nD^{-\alpha j}\). In the first half of the
+range this grows at least as a constant times \(\sqrt{nK_1L}\); in the
+second half it is at least a constant times \(K_1L\) while the first
+numerator term has decayed exponentially in \(L\). Thus \(A/u_j=o(1)\)
+uniformly. The envelope provides the required coin and the induction
+closes. It also puts \textbf{all} changes at \(j>j_0\) inside the
+designated window: for \(r\ge D\) their maximum distance is at most
+\(A\), and for \(r<D\) use the lower count bound at \(\eta u_j\).
+Summing the contraction and using the sum bound on \(B_j\) proves
+\(\sum_{j_0<j\le m}|z_j|=O_P(L)\).
+
+The number of threshold labels reaching level \(h+m\) is \(O_P(L)\)
+since \(nF(u_m)=O(L)\), by half-sample transfer. The optimal count
+differs by \(|z_m|=O_P(L)\). All deeper changes use labels in the union
+of these sets. Thus \(H_n=O_P(L)\), without presuming a bound on the
+total number of deeper changed coins.
+
+\subsubsection{6.5. A lower bound from the number of representable
+words}\label{a-lower-bound-from-the-number-of-representable-words}
+
+Set \(B=m-j_0\sim L/\alpha\). The word
+\(r=\lfloor D^mR\rfloor\bmod D^B\) obeys Section 3.1 with no exposed
+windows. Choose \(K_1\) so large that \(D^B e^{-c nD^{-\alpha m}}\to0\).
+The constant in the character bound is fixed after choosing the compact
+threshold interval and \(j_0\). The shallower terms with \(j\le j_0\)
+contribute multiples of \(D^B\). All deeper terms with \(j>m\), in units
+\(D^{-m}\), contribute in absolute value at most the number of labels
+reaching level \(h+m\) in either code times \(\sum_{a\ge1}D^{-a}\),
+hence \(O_P(L)\). This works for multi-step changes as well.
+
+The central changes are in disjoint weight windows. Each accounts for a
+separate changed label. Hence \(r\) has a signed representation modulo
+\(D^B\) with at most \(H_n+O_P(\ln L)\) units: use the central changes
+and add ordinary signed digits for the integer rounding of the deeper
+contribution. The count of integer vectors of length \(B\) and total
+absolute value at most \(xB\) is bounded for \(0<t<1\) by \[
+\left[t^{-x}(1+t)/(1-t)\right]^B.
+\] First choose \(t\) small, then \(x>0\) small so the bracket is below
+\(D\). Section 3.1 shows that these residues have vanishing probability.
+This proves the lower order for every \(D\).
+
+For binary words, compress signed units by canceling opposites and
+carrying equal pairs, discarding multiples of \(2^B\). The result has
+magnitude below \(2^B\), so adding at most one further unit at bit \(B\)
+gives an ordinary exact signed representation of \(r\). If \(w(r)\) is
+its minimal weight, then \(w(r)\le H_n+O_P(\ln L)\). The recursions
+\(w(2u)=w(u)\), \(w(2u+1)=1+\min(w(u),w(u+1))\) and
+\(|w(u+1)-w(u)|\le1\) imply that an odd number has weight at least that
+of either even neighbor. Hence one may always choose an even quotient at
+an odd step, obtaining nonadjacent nonzero digits. The highest bit is at
+most \(B\) by summing a geometric series over alternating positions. See
+also
+\href{https://www.math.tugraz.at/~grabner/Publications/countminimal.pdf}{Grabner
+and Heuberger on signed representations}.
+
+At most \(\sum_{k\le xB}2^k\binom{B+2-k}{k}\) such words have weight at
+most \(xB\). For \(0<x<1/3\) the exponential rate by Stirling is
+\(x\ln2+(1-x)\ln(1-x)-x\ln x-(1-2x)\ln(1-2x)<\ln2\), with equality at
+\(1/3\). Transfer proves \(H_n/L\ge1/(3\alpha)-o_P(1)\) in the one-sided
+sense of Theorem 1.
+
+\subsection{7. A depth-profile limit and a counterexample to unqualified
+normality}\label{a-depth-profile-limit-and-a-counterexample-to-unqualified-normality}
+
+Let \(\nu_j(t)=F(tD^{-j})-F(tD^{-j-1})\) and
+\(\nu(t)=(\nu_j(t))_{j\in\mathbb Z}\). Define the true normalized
+depth-frequency vector by \[
+P_n^*(j)=n^{-1}\#\{i:\ell_i^*=h+j\}.
+\] The symbol \(P_n\) below denotes the empirical measure of the
+weights, \(P\) their common law. Suppose \(s_n\to s\in[1,D]\), and
+define \(t_s\) by \(m(t_s)=1/s\). We keep the moving center \(t_n\) with
+\(m(t_n)=1/s_n\).
+
+\textbf{Theorem 3.} For \(\mathrm{Gamma}(\alpha,1)\) weights of any
+fixed positive shape, \[
+\sqrt n\big(\tau-t_n,\;P_n^*-\nu(t_n)\big)
+\ \Longrightarrow\ \mathcal N(0,\Sigma_s)
+\quad\text{in }\mathbb R\times\ell^1(\mathbb Z).
+\] The covariance is that of the centered vector with scalar component
+\(U_s=-(Y_{t_s}-m(t_s))/m'(t_s)\) and profile components \[
+\psi_{s,j}=1_{\{K_{t_s}=j\}}-\nu_j(t_s)+\nu_j'(t_s)U_s.
+\] Here \[
+m(t)=d\sum_{j\in\mathbb Z}D^{-j}(1-F(tD^{-j})),\qquad
+m'(t)=-d\sum_{j\in\mathbb Z}D^{-2j}f(tD^{-j}).
+\] The first series follows by geometric summation for each \(X\).
+Differentiation and all summability statements below hold uniformly on
+positive compact intervals by the near-zero powers and exponential upper
+tail. In particular \(m'\) is continuous, negative and bounded away from
+zero there, \(\nu\) is continuously differentiable in \(\ell^1\), and
+\(\sum_j\sqrt{\nu_j(t)}\) is uniformly bounded with uniformly vanishing
+tails.
+
+\textbf{Proof.} For \(|t-t_n|\le\delta\) on this compact interval, the
+difference of the indicators
+\(1_{\{X\le tD^{-j}\}}-1_{\{X\le t_nD^{-j}\}}\) is supported in an
+interval of probability at most \(C\delta\,a_j\), where \[
+a_j=D^{-j}\sup_{v\in I} f(vD^{-j}),\qquad
+\sum_j(1+D^{-j})\sqrt{a_j}<\infty.
+\] The expected supremum of the centered empirical average of these
+differences is at most \(C\sqrt{\delta a_j/n}\). Indeed, symmetrize with
+an independent copy and independent random signs. On either side of the
+center, conditional on the sample, the signed sums are partial sums in
+observation order over hits of the supporting interval. The maximal
+\(L^2\) inequality and Jensen bound their expected maximum by a constant
+times the square root of the expected hit count. Dividing by \(n\)
+proves the bound. Summing with weights 1 and \(D^{-j}\) proves
+stochastic equicontinuity at scale \(n^{-1/2}\) for both the profile in
+\(\ell^1\) and the threshold equation. In detail \(\sqrt n\) times the
+local centered empirical increments are \(O_P(\sqrt\delta)\); choose
+\(\delta=M/\sqrt n\) and then let \(M\) grow.
+
+Since \(P_nY_\tau=T/n-dR/n\) with \(R=O_P(1)\), linearization gives \[
+\sqrt n(\tau-t_n)=-\frac{\sqrt n(P_n-P)Y_{t_n}}{m'(t_n)}+o_P(1).
+\] The threshold profile has the analogous expansion with indicator
+coordinates and the term \(\nu'(t_n)\sqrt n(\tau-t_n)\). Its \(\ell^1\)
+difference from \(P_n^*\) is at most \(2H_n/n=o_P(n^{-1/2})\) by Section
+6. Finite-dimensional convergence now follows from the triangular-array
+CLT: the scalar summands are bounded in absolute value by \(C(1+X)\),
+and the indicator coordinates converge almost surely as \(t_n\to t_s\).
+Uniform profile tightness follows because the expected \(\ell^1\) norm
+of the centered empirical tail multiplied by \(\sqrt n\) is at most
+\(\sum_{|j|>J}\sqrt{\nu_j(t_n)}\), and the derivative tail vanishes
+uniformly as well. Projecting first onto a finite set and then sending
+\(J\to\infty\) proves the stated joint limit.
+
+\textbf{Phase and regularity matter.} Centering at \(t_s\) instead need
+not work without a rate for \(s_n\to s\). Also, the conclusion does not
+hold at all support-edge phases, even with the gap limit intact. For
+\(D=2\), \(X\sim\mathrm{Unif}(0,1)\), \(n=3\cdot2^{h-1}\), one has
+\(t_n=1\), \(m(1)=2/3\), \(\operatorname{Var}(Y_1)=8/63\),
+\(m'(1-)=-4/3\) and \(m'(1+)=-1/3\). These follow by geometric
+summation, using the extra term at \(j=0\) only to the left. The
+preceding local empirical argument still works with bounded one-sided
+densities. If \(Z\sim\mathcal N(0,8/63)\), then \[
+\sqrt n(\tau-1)\Longrightarrow
+\begin{cases}
+3Z/4,& Z<0,\\
+3Z,& Z\ge0.
+\end{cases}
+\] The coordinate \(\sqrt nP_n^*(-1)\) converges to \((-3Z/4)_+\), which
+has an atom at zero. A fixed Gaussian limit for all continuous laws
+would therefore be false. Neither the theorem nor this counterexample
+concerns a gap CLT.
+
+\subsection{8. Entropy, exact Kraft hits and a phase-sensitive
+redundancy
+bound}\label{entropy-exact-kraft-hits-and-a-phase-sensitive-redundancy-bound}
+
+\subsubsection{8.1. Entropy of the actual length vector to first
+order}\label{entropy-of-the-actual-length-vector-to-first-order}
+
+For \(\mathcal D_\alpha\), along \(s_n\to s\) we have \[
+\frac{\mathcal H(\ell^*)}{n}\longrightarrow
+\mathcal H(\nu(t_s)),
+\] where entropy is in bits. Here are details needed for the infinite
+alphabet of offsets. The empirical profile converges coordinatewise in
+probability by the empirical distribution function, \(\tau-t_n=o_P(1)\)
+and Section 6. The optimal length vector is almost surely unique: two
+distinct integer vectors tie only on a hyperplane of probability zero.
+Its law is exchangeable by symmetry. For any finite partition of the
+offsets the vector of categories is uniform among permutations
+conditional on the counts. The logarithm of its multinomial coefficient
+divided by \(n\) tends in mean to the entropy of the limiting finite
+partition by Stirling and boundedness. Refining these partitions proves
+the lower bound.
+
+For the upper bound use
+\(\mathcal H(\ell^*)\le n\mathcal H(\ell_1^*-h)\). Write
+\(Z=\ell_1^*-h\). Kraft gives \(\Pr(Z\le-r)\le D^{-r}\) by
+exchangeability. A constant length \(\lceil L\rceil\) is feasible, so
+\(\mathbb E X_1 Z\le\mathbb E X\). By Cauchy--Schwarz the negative part
+satisfies \(\mathbb E X_1 Z_-\le C\) and therefore
+\(\mathbb E X_1 Z_+\le C\). For \(0<\eta<\alpha/(1+\alpha)\), Hölder
+gives \[
+\mathbb E Z_+^\eta
+\le (\mathbb E X_1Z_+)^\eta
+(\mathbb E X_1^{-\eta/(1-\eta)})^{1-\eta}<C .
+\] This uniform moment yields uniformly vanishing entropy tails: on
+\(|Z|>J\) compare the conditional law to weights proportional to
+\((1+|j|)^{-2}\) there. If the tail probability is \(p\), its
+contribution is bounded by
+\(-p\log_2p+Cp+2\mathbb E[1_{\{|Z|>J\}}\log_2(1+|Z|)]\), uniformly
+tending to zero. Coordinatewise convergence of the one-label marginal
+now suffices. This proof does not claim a bounded second-order
+remainder.
+
+\subsubsection{8.2. A separate theorem for the fixed-threshold product
+model}\label{a-separate-theorem-for-the-fixed-threshold-product-model}
+
+Here it suffices that \(X>0\) has continuous cdf \(F\), finite second
+moment and \(F(cx)/F(x)\to c^\alpha\) for every \(c>0\) as
+\(x\downarrow0\), with \(\alpha>0\). Put \(a_n=F^{-1}(1/n)\), the
+generalized quantile. Use the \textbf{deterministic} \(t_n\) with
+\(\mathbb E Y_{t_n}=\mu_n=T/n\), independent \(K_i=K_{t_n}(X_i)\) and
+\(Y_i=D^{-K_i}\), and \(\sigma_n^2=\operatorname{Var}(Y_i)\). Let \[
+A_n=\left\{\sum Y_i=T\right\},\qquad B_n=\left\{\sum Y_i\in\mathbb Z\right\}.
+\] The unclipped product lengths are \(h+K_i\). On \(A_n\) they are
+automatically positive for \(n>1\). Even when admissibility is not
+imposed, the statement about \(B_n\) below remains valid.
+
+\textbf{Theorem 4 (local Kraft probability).} We have
+\(\Pr(B_n)=\Theta(a_n)\). If \(n\not\equiv1\pmod d\) then
+\(\Pr(A_n)=0\). Otherwise \[
+\Pr(A_n)=\frac{d\,\Pr(B_n)}{\sqrt{2\pi n\sigma_n^2}}(1+o(1))
+=\Theta(a_n/\sqrt n).
+\] With finite third moment the displayed relative error is
+\(O(n^{-1/2})\). There is also a positive continuous multiplicatively
+\(D\)-periodic function \(\mathcal F_{D,\alpha}\) such that, for
+\(m=\lfloor\log_D(t_n/a_n)\rfloor\) and \(\xi_n=t_n D^{-m}/a_n\), \[
+\Pr(B_n)=\frac{a_n}{t_n}\big(\mathcal F_{D,\alpha}(\xi_n)+o(1)\big).
+\] No assertion that this periodic function is nonconstant is needed.
+
+\textbf{Preparations.} The same size bounds as before keep \(t_n\) in a
+fixed positive compact interval. Continuity guarantees that the target
+is attained; strict decrease follows from \(F(t'D^{-j})>F(tD^{-j})\) for
+large \(j\) if \(t'>t\). Write \(q_j=F(t_nD^{-j})-F(t_nD^{-j-1})\) and
+\(w_j=F(t_nD^{-j-1})\). For a fixed sufficiently large \(p\ge1\),
+\(q_j\asymp w_j\) and \(w_{j+1}/w_j\) lies between two positive
+constants strictly below one whenever \(j\ge p\). In particular
+\(q_p,q_{p+1}\) are uniformly positive. Also \(D^{-m}\asymp a_n\) and
+\(nw_m\asymp1\). For any \(\eta\ge0\), \[
+\sum_{j\ge p+1}D^{-j}w_j^\eta e^{-cnw_j}=O(a_n n^{-\eta}).
+\] Split at \(m\): one tail is geometric, and on the other \(nw_j\)
+grows at least geometrically as \(m-j\) increases, so the exponential
+dominates both geometric factors. These facts use only regular variation
+and monotonicity; compare
+\href{https://www.cambridge.org/core/books/regular-variation/A71D6C4A65CFC1806E1DB7109128A358}{Bingham,
+Goldie and Teugels}.
+
+\textbf{A digit filter.} Take independent uniform digits \(z_r\) and set
+\([z]_k=\sum_{0\le r<k}z_rD^r\), \(e(x)=\exp(2\pi\mathrm i x)\),
+\(\chi_k=e([z]_k/D^k)\) for \(k>0\) and \(\chi_k=1\) otherwise.
+Conditional on a sample let \(M=\max(0,\max_i K_i)\). The product of its
+characters equals \(e([z]_M\sum_iY_i)\), whose digit average is the
+indicator of \(B_n\). Thus \(\Pr(B_n)=\int b(z)^n dz\) where
+\(b(z)=\mathbb E\chi_K\) and integration denotes digit averaging.
+
+If the first nonzero digit has index \(j\ge p+1\), the characters at
+\(p\) and \(j+1\) differ by at least \(1/D\) of a turn. The squared
+modulus identity for a weighted sum of unit complex numbers implies
+\(|b|\le e^{-cw_j}\). For \(j\le p\) there is a uniform bound below one,
+as proved in the next paragraph. Summing over \(j\) with probabilities
+\((1-1/D)D^{-j}\) proves the upper bound. For the lower bound condition
+on all \(K_i\le m'=m-J\) for a large fixed integer \(J\). Its
+probability \((1-w_{m'})^n\) is uniformly positive for fixed \(J\). The
+truncated independent law retains all atoms used for the nonzero
+frequencies below \(D^{m'}\). In its digit average over these
+frequencies, after removing the factor \(D^{-m'}\), the zero term equals
+one and the sum of absolute values of the other terms is at most \[
+D^{m'}e^{-cn}+\sum_{j=p+1}^{m'-1}D^{m'-j}e^{-cnw_j}<1/2 .
+\] Choose \(J\) first using the geometric growth of \(nw_j\) for \(j<m\)
+and then \(n\) sufficiently large. This excludes cancellation and proves
+the matching bound.
+
+\textbf{The real frequency.} On \(B_n\), clearing powers of \(D\) gives
+\(\sum Y_i\equiv n\pmod d\). Hence the obstruction for \(A_n\). For
+compatible \(n\) let \(I_0=[-1/(2d),1/(2d)]\) and \[
+\Phi(u,z)=\mathbb E[e(u(Y-\mu_n))\chi_K],\qquad a(u)=\Phi(u,0).
+\] Filtering in the digits first gives
+\(\Pr(A_n)=d\int_{I_0}\int\Phi(u,z)^n dz\,du\). If \(j\le p\),
+coincidence of the phases at \(p,p+1\) would require \[
+du+d[z]_p-z_pD^p\in D^{p+1}\mathbb Z.
+\] Thus \(du=0\), then \([z]_p=0\) by coprimality, and then \(z_p=0\), a
+contradiction. Compactness and the finitely many prefixes give a uniform
+bound below one for \(|\Phi|\) and \(|b|\) in this case. If
+\(j\ge p+1\), the two fixed characters equal one; the real phase
+difference \(du/D^{p+1}\) controls \(u^2\). For \(|u|\le1/(2D)\) the
+pair \(p,j+1\) also retains at least \(1/(2D)\) of a turn of separation.
+For larger \(|u|\) the \(u^2\) bound absorbs \(w_j\le1\). Hence
+\(|\Phi|,|ab|\le e^{-c(u^2+w_j)}\).
+
+For \(U=e(u(Y-\mu_n))\), \(\Phi-ab=\mathbb E[(U-a)(\chi_K-1)]\). When
+\(j\ge p+1\), only \(K>j\) contributes and there \(Y\le1\), giving
+\(|\Phi-ab|\le C|u|w_j\). The integrated error in replacing \(\Phi^n\)
+by \(a^n b^n\) is bounded by \[
+Cn\int_{I_0}|u|e^{-cnu^2}du\sum_{j\ge p+1}D^{-j}w_j e^{-cnw_j}+O(e^{-cn})
+=O(a_n/n).
+\] Since \(Y^2\le C X^2\), the second moments are uniformly integrable,
+and the fixed atoms keep \(\sigma_n^2\) away from zero. Thus
+\(a(u)=1-2\pi^2\sigma_n^2u^2+o(u^2)\) uniformly. Under the Gaussian
+envelope the integral of \(a(u)^n\) is
+\((2\pi n\sigma_n^2)^{-1/2}+o(n^{-1/2})\). With finite third moment the
+absolute integral error is \(O(n\int |u|^3e^{-cnu^2}du)=O(n^{-1})\).
+Combining the two integrations proves the ratio in Theorem 4.
+
+\textbf{The phase factor.} Let \(v\) have nonzero first digit uniformly
+chosen from \(1,\dots,D-1\) and later independent uniform digits. Define
+\[
+\Psi(v)=\sum_{r\ge1}D^{-\alpha r}(\chi_r(v)-1),
+\] \[
+\mathcal F_{D,\alpha}(\xi)=(1-D^{-1})\xi
+\sum_{l\in\mathbb Z}D^{-l}\mathbb E_v
+\exp\{(1-D^{-\alpha})\xi^\alpha D^{-\alpha l}\Psi(v)\}.
+\] At \(j=m+l\) the digit characteristic function is
+\(b=1+\sum_{r\ge1}q_{j+r}(\chi_r(v)-1)\). For fixed \(l,r\), regular
+variation uniformly on compact ratios gives
+\(nq_{j+r}=(1-D^{-\alpha})\xi_n^\alpha D^{-\alpha(l+r)}+o(1)\).
+Uniformity follows from a finite monotone grid and continuity of the
+limiting power. Geometric tails allow summation in \(r\), and
+\(n|b-1|^2=o(1)\) for fixed \(l\). The two summable tails already proved
+justify the sum over \(l\). Reindexing proves multiplicative
+periodicity, and \(\operatorname{Re}\Psi\le-c<0\) proves locally uniform
+convergence. Positivity follows from the lower bound for \(B_n\), valid
+uniformly for any threshold in a fixed positive compact interval: choose
+the threshold \(\xi a_n D^{\lfloor\log_D(1/a_n)\rfloor}\) to realize any
+desired phase \(1\le\xi<D\).
+
+\subsubsection{8.3. What this does and does not prove about the
+second-order
+entropy}\label{what-this-does-and-does-not-prove-about-the-second-order-entropy}
+
+Let \(P^*\) denote the law of the optimal length vector and \(Q\) that
+of the independent lengths in Theorem 4. If \(P^*\) is absolutely
+continuous with respect to \(Q\), as for Gamma weights, then \[
+\mathcal H(P^*)=-\mathbb E_{P^*}\log_2 Q(\ell)
+ +\log_2 Q(A_n)-D_{\mathrm{KL}}(P^*\Vert Q(\cdot\mid A_n)).
+\] The divergence is in bits. In the Gamma case the middle term is
+\(-(1/2+1/\alpha)\log_2 n+O(1)\), for each fixed \(D\). This does
+\textbf{not} yet make it the second-order term of the true entropy. The
+product cross-entropy minus \(n\mathcal H(\nu(t_n))\) and the
+conditional divergence are separate unbounded-scale candidates requiring
+bounds. Nonnegativity of KL alone does not control either remainder. The
+covariance limit in Section 7 does not control the likelihood ratios
+needed here. Some non-Gamma laws even have zero-probability cells, in
+which case a finite subtraction must not be assumed.
+
+For \(F(x)\sim c x^\alpha(\ln(1/x))^\beta\), substitution and monotone
+inversion give \[
+a_n\sim (\alpha^\beta/c)^{1/\alpha}n^{-1/\alpha}(\ln n)^{-\beta/\alpha}.
+\] The middle term then has the additional correction
+\(-(\beta/\alpha)\log_2\ln n\). Even in a hypothetical bounded-remainder
+theorem the moving phase cannot in general be replaced by its limit: if
+the coefficient \(c_0(s)=\mathcal H(\nu(t_s))\) has nonzero derivative
+at an interior phase \(s\), choose admissible \(n\) within bounded
+distance of \(sD^h+D^{h/2}\). Then \(n[c_0(s_n)-c_0(s)]\) has order
+\(\sqrt n\). This last observation is conditional on that derivative,
+not an assertion of universal nonconstancy.
+
+A support obstruction is already visible for bounded weights. For binary
+\(X_i\) uniform on \((0,1)\), a deterministic population threshold stays
+bounded away from zero; when \(n\) is large, its shortest possible
+absolute length is greater than one. Yet there is a positive-probability
+event \(X_1>0.9\) and \(\sum_{i>1}X_i<0.1\). Huffman then merges all the
+other leaves into one subtree before merging with label one, which has
+length one. Thus the true law is not absolutely continuous with respect
+to the fixed-threshold law, even after Kraft conditioning. This refutes
+an unqualified support-based KL argument for this law, not the true
+entropy expansion itself; a smoothed or mixed comparator would require a
+separate analysis.
+
+\subsubsection{8.4. Why near-equal coding redundancies need not be
+universal}\label{why-near-equal-coding-redundancies-need-not-be-universal}
+
+Let \(p_i=X_i/\sum_j X_j\) and
+\(\mathcal R_n=\sum_i p_i\ell_i^*+\sum_i p_i\log_D p_i\) be coding
+redundancy in base-\(D\) symbols. For \(\mathcal D_\alpha\), let
+\(\mathbb E^\star A=\mathbb E(XA)/\mathbb E X\) denote size bias, and
+put \(U=\{\log_D(t_s/X)\}\) for fractional part. Then \[
+\mathcal R_n\xrightarrow{P}
+ \log_D\mathbb E^\star D^U-\mathbb E^\star U.
+\] Indeed substitution of the threshold lengths gives
+\(\log_D(T\tau/\sum_iX_i)-\sum_i p_i\{\log_D(\tau/X_i)\}\). The weighted
+empirical average converges by the law of large numbers and continuity
+in probability away from the countable threshold boundaries: truncate
+the weight tail, then exclude small neighborhoods of the boundaries and
+use uniform continuity there. The optimal code differs in weighted
+average by at most \(\max_i p_i=o_P(1)\) by Section 1. Finally
+\(m(t_s)=(\mathbb E X/t_s)\mathbb E^\star D^U=1/s\).
+
+If the size-biased phase cdf differs from the uniform cdf by at most
+\(\Delta\) in sup norm, integration by parts and
+\(\mathbb E^\star D^U\ge1\) give the error bound \[
+\left|\lim\mathcal R_n-
+\left(\log_D\frac{D-1}{\ln D}-\frac12\right)\right|
+\le\left(1+\frac{D-1}{\ln D}\right)\Delta,
+\] where the limit means the probability limit along the stated phase.
+For a Gamma law a computable sufficient bound is \[
+\Delta\le \frac{2}{\pi}\sum_{k\ge1}
+\frac{|\Gamma(\alpha+1-2\pi\mathrm i k/\ln D)|}{k\,\Gamma(\alpha+1)} .
+\] This follows by the Gamma integral for the size-biased Fourier
+coefficients and termwise integration of their absolutely convergent
+series (exponential decay by Stirling on a vertical line). This explains
+a small phase effect without asserting that the redundancy and the
+normal-fan entropy are the same statistic.
+
+\subsection{Independent experiments and
+interpretation}\label{independent-experiments-and-interpretation}
+
+The reproducibility record contains the random seeds, software versions,
+sample hashes, and exact rational objective values for the binary
+floating-point inputs actually passed to the solver. The experiments are
+independent checks and are not used in the proofs. There were 640
+exhaustive small integer checks of the primal and dual implementations
+for D from 2 through 5 and n at most 9 (seed 8297). The random suite
+used seed 12132026, 916 weight vectors, and 1,934,152 total sampled
+weights. Rational arithmetic certifies the computed objective for those
+samples; it does not certify that finite-precision pseudo-random draws
+have the exact continuous population law.
+
+Largest binary runs, each with 16 independent instances:
+
+\begin{longtable}[]{@{}lrlrr@{}}
+\toprule\noalign{}
+Law & Sample size & Gap normalization & Mean & Standard error \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gamma shape 0.5, unit scale & 16,384 & n & 0.87561 & 0.17761 \\
+Exp(1) & 16,384 & \(n/\log_2 n\) & 0.17900 & 0.02062 \\
+Gamma shape 2, unit scale & 16,384 & \(\sqrt n\) & 0.31133 & 0.06904 \\
+Uniform(0,1) & 16,384 & \(n/\log_2 n\) & 0.19132 & 0.01722 \\
+\end{longtable}
+
+These fixed sample sizes do not resolve the binary carry constant beyond
+the analytic interval, or test a claimed central limit theorem for the
+gap. Gamma columns use different normalizations and should not be
+compared as estimates of a single number. Uniform and Exp have the same
+density at zero, which motivates the matched normalization, not a
+stand-alone proof. Repeat experiments across phases, increase
+replications, and investigate boundary bias before interpreting
+numerical differences. Report all seeds and failed cases; do not pool
+different regimes.
+
+The separate node-count suite reran 1,560 Huffman trees, including 1,348
+with tied weights, over 98,380 thresholds. The convex-cost interval
+suite reran 4,500 instances (4,308 feasible); 3,588 feasible instances
+had strict screening reductions. These suites test their respective
+deterministic identities, not the asymptotic stochastic conclusions.
+
+\section{Supplementary proofs and audit
+notes}\label{supplementary-proofs-and-audit-notes}
+
+\subsection{Analytic status of the two-state
+calculation}\label{analytic-status-of-the-two-state-calculation}
+
+For the index convention \(V_{i+1}(r)=\min_s[V_i(s)+C_i(b_i+2r-s)]\),
+retain carries \(-1,0\). Retaining \(0,1\) is equivalent only after
+consistently changing signs in the recursion. Let \(Z\) be the absolute
+difference of the costs at the two states. Orienting from the cheaper
+state and using the fresh fair bit gives two branches, each with
+probability \(1/2\). With fresh independent unit exponentials, a match
+sends \(Z\) to \(Y+\min(Z,Y+E)\) and costs zero; a mismatch sends it to
+\(|X-\min(Z,Y)|\) and adds \(\min(X,Y,Z)\). This follows by evaluating
+the four transitions and using reflection symmetry when the other carry
+is cheaper.
+
+A two-step coupling proves geometric convergence without assuming a
+stationary law: use identical inputs for all starting \(Z\). A match
+followed by a mismatch with second \(Y\) no larger than the first \(Y\)
+makes all outputs coincide, with probability \(1/8\). Thus the two-step
+transition contracts total variation distance by at most \(7/8\); its
+iterates have a unique invariant probability measure. If \(\overline F\)
+is its tail, write \(I=\int_0^\infty e^{-2w}\overline F(w)dw\). The mean
+increment in stationarity is \(I/2\). The restricted fixed-end and
+free-end rates agree because the cost difference \(Z\) has a uniformly
+bounded mean after the first step under either branch.
+
+For the match branch, split the first exponential into \(Y<z/2\),
+\(z/2\le Y<z\), and \(Y\ge z\). For the mismatch branch \(M=\min(Z,Y)\)
+has tail \(e^{-t}\overline F(t)\); decompose \(|X-M|>z\) into its two
+disjoint signs. The resulting integral equation is
+\[2\overline F(z)=(2-I)e^{-z}+e^z\!\int_z^\infty e^{-2w}\overline F(w)\,dw+e^{-z}\!\int_0^{z/2}e^w\overline F(w)\,dw+\int_{z/2}^z e^{-w}\overline F(w)\,dw.\]
+Differentiating once cancels the moving endpoint terms and further
+differentiation gives
+\[2\overline F'''(z)-2\overline F'(z)+e^{-z}\overline F'(z)
+=\tfrac34e^{-z/2}\overline F(z/2)-\tfrac14e^{-z/2}\overline F'(z/2).\]
+The right-hand derivatives at the origin give \(\overline F(0)=1\),
+\(-\overline F'(0)=1-I\), and \(\overline F''(0)=1/4\). For a tail
+integral computed by exact kernel iteration, truncating at \(t\)
+iterations incurs at most \((7/8)^{\lfloor t/2\rfloor}/4\) error in the
+resulting rate, since the conditional mean increment lies in
+\([0,1/4]\). Numerical quadrature introduces its own error and must be
+enclosed separately. The two-state rate is an upper bound on the
+full-state rate, not an equality.
+
+\subsection{Research scope and AI
+disclosure}\label{research-scope-and-ai-disclosure}
+
+The paper does not claim a second-order law for the entropy of the
+optimal length vector, a fluctuation limit for the stochastic dual gap,
+or a faster practical Huffman implementation. Reproduction code and
+finite-instance checks can accompany this manuscript through an
+independently reviewed supplementary archive.
+
+Generative AI contributed substantially to the formulation and
+development of the proofs, literature discovery, program implementation,
+computational checks, and drafting. AI systems are not listed as
+contributors. This disclosure describes the preparation of this draft;
+the final deposit must be reviewed and approved by every named human
+contributor.
+
+\subsection{Selected references}\label{selected-references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  D. A. Huffman. A Method for the Construction of Minimum-Redundancy
+  Codes. \emph{Proceedings of the IRE} 40 (1952), 1098--1101.
+  \href{https://doi.org/10.1109/JRPROC.1952.273898}{DOI}.
+\item
+  J. F. C. Kingman. The Ergodic Theory of Subadditive Stochastic
+  Processes. \emph{JRSS B} 30 (1968), 499--510.
+  \href{https://doi.org/10.1111/j.2517-6161.1968.tb00749.x}{DOI}.
+\item
+  G. Last and M. Penrose. \emph{Lectures on the Poisson Process}.
+  Cambridge University Press, 2017.
+  \href{https://doi.org/10.1017/9781316104477}{DOI}.
+\item
+  L. L. Larmore and D. S. Hirschberg. A Fast Algorithm for Optimal
+  Length-Limited Huffman Codes. \emph{JACM} 37 (1990), 464--473.
+  \href{https://doi.org/10.1145/79147.79150}{DOI}.
+\item
+  M. B. Baer. D-ary Bounded-Length Huffman Coding.
+  \href{https://arxiv.org/abs/cs/0701012}{Author manuscript}.
+\item
+  R. L. Milidiú and E. S. Laber. The WARM-UP Algorithm: A Lagrangian
+  Construction of Length Restricted Huffman Codes.
+  \href{https://doi.org/10.1137/S009753979731981X}{DOI}.
+\end{enumerate}
+
+\end{document}
